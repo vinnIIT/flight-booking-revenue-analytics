@@ -12,6 +12,7 @@ def get_connection():
         host=st.secrets["mysql"]["host"],
         user=st.secrets["mysql"]["user"],
         password=st.secrets["mysql"]["password"],
+        port=st.secrets["mysql"]["port"],
         database=st.secrets["mysql"]["database"]
     )
 
