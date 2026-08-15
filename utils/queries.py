@@ -4,32 +4,32 @@
 
 TOTAL_REVENUE = """
 SELECT SUM(ticket_price_paid) AS revenue
-FROM Bookings;
+FROM bookings;
 """
 
 TOTAL_BOOKINGS = """
 SELECT COUNT(*) AS bookings
-FROM Bookings;
+FROM bookings;
 """
 
 TOTAL_PASSENGERS = """
 SELECT COUNT(*) AS passengers
-FROM Passengers;
+FROM passengers;
 """
 
 TOTAL_FLIGHTS = """
 SELECT COUNT(*) AS flights
-FROM Flights;
+FROM flights;
 """
 
 TOTAL_AIRLINES = """
 SELECT COUNT(*) AS airlines
-FROM Airlines;
+FROM airlines;
 """
 
 AVERAGE_TICKET_PRICE = """
 SELECT AVG(ticket_price_paid) AS avg_ticket
-FROM Bookings;
+FROM bookings;
 """
 
 # ==============================
@@ -40,10 +40,10 @@ AIRLINE_REVENUE = """
 SELECT
     a.airline_name,
     SUM(b.ticket_price_paid) AS revenue
-FROM Bookings b
-JOIN Flights f
+FROM bookings b
+JOIN flights f
 ON b.flight_id = f.flight_id
-JOIN Airlines a
+JOIN airlines a
 ON f.airline_id = a.airline_id
 GROUP BY a.airline_name
 ORDER BY revenue DESC;
@@ -53,7 +53,7 @@ PAYMENT_METHOD = """
 SELECT
 payment_method,
 COUNT(*) AS total
-FROM Payments
+FROM payments
 GROUP BY payment_method;
 """
 
@@ -61,7 +61,7 @@ BOOKING_TREND = """
 SELECT
 booking_date,
 COUNT(*) AS total_bookings
-FROM Bookings
+FROM bookings
 GROUP BY booking_date
 ORDER BY booking_date;
 """
@@ -70,7 +70,7 @@ SEAT_CLASS = """
 SELECT
 seat_class,
 COUNT(*) AS total
-FROM Bookings
+FROM bookings
 GROUP BY seat_class;
 """
 
@@ -82,8 +82,8 @@ ROUTE_BOOKINGS = """
 SELECT
     CONCAT(f.origin_airport, ' → ', f.destination_airport) AS route,
     COUNT(b.booking_id) AS total_bookings
-FROM Bookings b
-JOIN Flights f
+FROM bookings b
+JOIN flights f
     ON b.flight_id = f.flight_id
 GROUP BY f.origin_airport, f.destination_airport
 ORDER BY total_bookings DESC
@@ -111,7 +111,7 @@ FROM (
             origin_airport AS airport,
             COUNT(*) AS departures,
             0 AS arrivals
-        FROM Flights
+        FROM flights
         GROUP BY origin_airport
 
         UNION ALL
@@ -120,7 +120,7 @@ FROM (
             destination_airport AS airport,
             0 AS departures,
             COUNT(*) AS arrivals
-        FROM Flights
+        FROM flights
         GROUP BY destination_airport
     ) AS airport_data
     GROUP BY airport
