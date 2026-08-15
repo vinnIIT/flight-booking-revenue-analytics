@@ -1,5 +1,7 @@
 # ✈️ Flight Booking & Revenue Analytics
 
+[🚀 Live Demo](https://flight-booking-revenue-analytics-2jt6dax2brzr9ortesprxi.streamlit.app/)
+
 An end-to-end data analytics project that analyzes flight bookings, passenger activity, airline performance, revenue, payment methods, seat classes, routes, and airport traffic using SQL, MySQL, Python, Pandas, Plotly, and Streamlit.
 
 ## 📌 Project Overview
